@@ -7,12 +7,14 @@ Run this from your base course container (JupyterLab) AFTER starting ELK with st
 
 import sqlite3
 import json
+import os
 import urllib.request
 import urllib.error
 from datetime import datetime
 
 DB_PATH = "/course/week5/datasets/security_events/security_events.db"
-ES_URL = "http://host.docker.internal:9200"  # connects from container to host ELK
+# ES_URL = "http://host.docker.internal:9200"  # connects from container to host ELK
+ES_URL = os.environ.get("ES_URL", "http://host.docker.internal:9200")  # set by the course compose; default works on Docker Desktop
 
 def check_elasticsearch():
     try:
